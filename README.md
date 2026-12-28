@@ -1,24 +1,32 @@
 # Student Management System
 
-A simple Student Management System built using HTML, CSS and JavaScript.
+A beginner-friendly student record management web application built with HTML, CSS and vanilla JavaScript.
 
 ## Features
 - Add student records
-- View student details
-- Delete student records
-- Save data using Local Storage
-- Simple and responsive design
+- Edit existing records
+- Delete records with confirmation
+- Search by student name, email, phone or course
+- Dashboard counters for total, male and female students
+- Form validation and duplicate-email prevention
+- Responsive layout
+- Saves records in browser Local Storage
 
-## Technologies Used
-- HTML5
-- CSS3
-- JavaScript
+## Project structure
+```text
+student-management-system/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+```
 
-## How to Run
-1. Download the project.
-2. Open index.html in your browser.
-3. Add student details.
+## Run locally
+1. Download or clone this repository.
+2. Open `index.html` in a web browser.
+3. Add student details using the form.
 
-## Author
-Gourav Malviya
-B.Tech Computer Science Engineering Student
+No server or database installation is required. Data is stored in the browser's Local Storage on the same device/browser.
+
+## Important note
+Local Storage is suitable for a learning/demo project. It is not a secure shared database and records do not automatically sync between devices or browsers.

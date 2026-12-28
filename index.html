@@ -1,23 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Management System</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <div class="container">
-    <h1>Student Management System</h1>
-    <form id="studentForm">
-      <input type="text" id="name" placeholder="Student Name" required>
-      <input type="text" id="roll" placeholder="Roll Number" required>
-      <input type="text" id="course" placeholder="Course" required>
-      <button type="submit">Add Student</button>
-    </form>
-    <h2>Student Records</h2>
-    <ul id="studentList"></ul>
-  </div>
+  <header class="topbar">
+    <div>
+      <h1>Student Management System</h1>
+      <p>Manage student records in one place</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats">
+      <article class="stat-card"><span>Total Students</span><strong id="totalStudents">0</strong></article>
+      <article class="stat-card"><span>Male Students</span><strong id="maleStudents">0</strong></article>
+      <article class="stat-card"><span>Female Students</span><strong id="femaleStudents">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <h2 id="formTitle">Add Student</h2>
+        <span class="hint">Fields marked * are required</span>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="studentId">
+        <div class="form-grid">
+          <label>Full Name *<input id="name" type="text" placeholder="Enter student name" required></label>
+          <label>Email *<input id="email" type="email" placeholder="student@example.com" required></label>
+          <label>Phone *<input id="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"
+              placeholder="10-digit mobile number" required></label>
+          <label>Course *<input id="course" type="text" placeholder="e.g. B.Tech CSE" required></label>
+          <label>Gender *
+            <select id="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Year / Semester<input id="year" type="text" placeholder="e.g. 4th Year"></label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="saveButton">Add Student</button>
+          <button type="button" class="secondary" id="resetButton">Clear</button>
+        </div>
+        <p id="message" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-heading">
+        <h2>Student Records</h2>
+        <input id="searchInput" class="search" type="search" placeholder="Search by name, email or course">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Course</th>
+              <th>Gender</th>
+              <th>Year</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty">No student records yet. Add your first student above.</p>
+    </section>
+  </main>
+  <footer>Student Management System · HTML, CSS & JavaScript</footer>
   <script src="script.js"></script>
 </body>
+
 </html>
